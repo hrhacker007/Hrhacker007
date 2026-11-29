@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Crafter Manish | Official Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --main: #ff94c2;
+  --bg: #0b0809;
+  --card: #171114;
+  --text: #f5f5f5;
+  --muted: #b3a3aa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Stylish Circular Preloader */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: #0b0809;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  z-index: 9999;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+#preloader.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.logo-container {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader-logo {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  border: 3px solid var(--main);
+  box-shadow: 0 0 15px rgba(255, 148, 194, 0.45);
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  border: 4px solid transparent;
+  border-top-color: var(--main);
+  border-bottom-color: var(--main);
+  border-radius: 50%;
+  animation: spin 1.5s linear infinite;
+  box-shadow: 0 0 20px var(--main);
+}
+
+.loader-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+  letter-spacing: 4px;
+  color: var(--main);
+  text-shadow: 0 0 10px rgba(255, 148, 194, 0.55);
+  text-align: center;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  background: rgba(11, 8, 9, 0.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 148, 194, 0.2);
+}
+
+nav {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--main);
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: #ddd;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--main);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: var(--main);
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 120px 0 70px;
+  background:
+    radial-gradient(ellipse at 80% 45%, rgba(255, 148, 194, 0.14), transparent 45%),
+    linear-gradient(135deg, #0b0809, #181014);
+}
+
+.hero-content {
+  max-width: 750px;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--main);
+  border: 1px solid rgba(255, 148, 194, 0.4);
+  background: rgba(255, 148, 194, 0.08);
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(34px, 6.5vw, 68px);
+  line-height: 1.15;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--main);
+  text-shadow: 0 0 25px rgba(255, 148, 194, 0.3);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 600px;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.btn {
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: var(--main);
+  color: #120b0e;
+  box-shadow: 0 0 22px rgba(255, 148, 194, 0.25);
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px rgba(255, 148, 194, 0.5);
+}
+
+.btn-outline {
+  border: 1px solid var(--main);
+  color: var(--main);
+}
+
+.btn-outline:hover {
+  background: var(--main);
+  color: #120b0e;
+}
+
+.hero-decoration {
+  position: absolute;
+  right: 9%;
+  top: 30%;
+  width: 260px;
+  height: 260px;
+  border: 2px solid rgba(255, 148, 194, 0.28);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 60px rgba(255, 148, 194, 0.1);
+  animation: float 4s ease-in-out infinite;
+}
+
+.hero-decoration::before {
+  content: "";
+  width: 190px;
+  height: 190px;
+  border: 2px dashed var(--main);
+  border-radius: 50%;
+  position: absolute;
+  animation: rotate 15s linear infinite;
+}
+
+.hero-decoration span {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 48px;
+  color: var(--main);
+  font-weight: 900;
+  text-shadow: 0 0 25px rgba(255, 148, 194, 0.55);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-18px); }
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+section {
+  padding: 95px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-heading small {
+  color: var(--main);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.section-heading h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(25px, 4vw, 38px);
+  margin-top: 12px;
+}
+
+.section-heading h2 span {
+  color: var(--main);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.about-box {
+  min-height: 360px;
+  background: linear-gradient(145deg, #21161b, #0e090b);
+  border: 1px solid rgba(255, 148, 194, 0.28);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 28px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-logo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--main);
+  box-shadow: 0 0 18px rgba(255, 148, 194, 0.5);
+  animation: spin 10s linear infinite;
+}
+
+.about-logo.paused {
+  animation-play-state: paused;
+}
+
+.about-box h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  color: var(--main);
+  text-align: center;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  text-shadow: 0 0 10px rgba(255, 148, 194, 0.45);
+}
+
+/* Baby Pink Glow Music Player UI */
+.music-player {
+  width: 100%;
+  max-width: 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.timeline-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: monospace;
+  font-size: 12px;
+  color: var(--main);
+  text-shadow: 0 0 6px rgba(255, 148, 194, 0.6);
+}
+
+.progress-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 148, 194, 0.18);
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--main);
+  border-radius: 10px;
+  box-shadow: 0 0 10px var(--main), 0 0 18px var(--main);
+  position: relative;
+  transition: width 0.3s linear;
+}
+
+.progress-fill::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  border: 2px solid var(--main);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--main);
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+
+.ctrl-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, filter 0.2s;
+  filter: drop-shadow(0 0 6px rgba(255, 148, 194, 0.7));
+}
+
+.ctrl-btn:hover {
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 12px var(--main));
+}
+
+/* Custom Play/Pause Button with Solid Black Icon */
+.play-btn-container {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--main);
+  box-shadow: 0 0 14px var(--main), 0 0 26px rgba(255, 148, 194, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.play-btn-container:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px var(--main), 0 0 34px rgba(255, 148, 194, 0.75);
+}
+
+.icon-play {
+  width: 0;
+  height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 15px solid #0b0809;
+  margin-left: 3px;
+}
+
+.icon-pause {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.pause-bar {
+  width: 4.5px;
+  height: 17px;
+  background: #0b0809;
+  border-radius: 2px;
+}
+
+.icon-skip-prev, .icon-skip-next {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.skip-triangle {
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+}
+
+.skip-bar {
+  width: 3px;
+  height: 14px;
+  background: var(--main);
+  border-radius: 2px;
+}
+
+.icon-skip-prev .skip-triangle {
+  border-right: 11px solid var(--main);
+}
+
+.icon-skip-next .skip-triangle {
+  border-left: 11px solid var(--main);
+}
+
+.about-text h3 {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.about-text p {
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.skill-card {
+  padding: 28px 15px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid #2b1e24;
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.skill-card:hover {
+  border-color: var(--main);
+  transform: translateY(-7px);
+  box-shadow: 0 10px 30px rgba(255, 148, 194, 0.12);
+}
+
+.skill-icon {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.skill-card h3 {
+  font-size: 14px;
+  color: var(--main);
+}
+
+.skill-card p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.crafting {
+  background: #100b0d;
+}
+
+.craft-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.craft-card {
+  min-height: 210px;
+  border-radius: 14px;
+  padding: 30px;
+  background: linear-gradient(120deg, #21151b, #0f0a0c);
+  border: 1px solid rgba(255, 148, 194, 0.22);
+  position: relative;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.craft-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--main);
+}
+
+.craft-card h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 22px;
+  color: var(--main);
+  margin-bottom: 12px;
+}
+
+.craft-card p {
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 400px;
+  line-height: 1.8;
+}
+
+.craft-card .craft-symbol {
+  font-size: 48px;
+  margin-bottom: 15px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.video-card {
+  background: var(--card);
+  border: 1px solid #2b1e24;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.video-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--main);
+}
+
+.video-thumb {
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg, #291820, #0b0809);
+  display: grid;
+  place-items: center;
+  color: var(--main);
+  font-size: 40px;
+}
+
+.video-info {
+  padding: 18px;
+}
+
+.video-info h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.video-info p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.social-card {
+  text-align: center;
+  padding: 30px 15px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid #2b1e24;
+  transition: .3s;
+}
+
+.social-card:hover {
+  border-color: var(--main);
+  transform: translateY(-6px);
+}
+
+.social-card .social-icon {
+  font-size: 35px;
+  margin-bottom: 14px;
+}
+
+.social-card h3 {
+  color: var(--main);
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.social-card p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+
+.social-card a {
+  display: inline-block;
+  color: var(--main);
+  border: 1px solid rgba(255, 148, 194, 0.45);
+  border-radius: 5px;
+  padding: 8px 15px;
+  font-size: 11px;
+}
+
+.contact-box {
+  max-width: 700px;
+  margin: auto;
+  padding: 40px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid rgba(255, 148, 194, 0.25);
+  border-radius: 15px;
+}
+
+.contact-box h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--main);
+  font-size: 24px;
+  margin-bottom: 15px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+footer {
+  padding: 25px 0;
+  border-top: 1px solid rgba(255, 148, 194, 0.18);
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer span {
+  color: var(--main);
+}
+
+@media(max-width:900px) {
+  .hero-decoration {
+    right: 4%;
+    width: 190px;
+    height: 190px;
+  }
+  .hero-decoration::before {
+    width: 140px;
+    height: 140px;
+  }
+  .hero-decoration span {
+    font-size: 36px;
+  }
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:700px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: #100b0d;
+    flex-direction: column;
+    gap: 0;
+    padding: 10px 5%;
+    display: none;
+    border-bottom: 1px solid rgba(255, 148, 194, 0.22);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 13px 0;
+  }
+
+  .hero {
+    min-height: 90vh;
+  }
+
+  .hero-decoration {
+    display: none;
+  }
+
+  .about-grid,
+  .craft-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .video-grid,
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 70px 0;
+  }
+
+  .contact-box {
+    padding: 28px 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Circular Logo Preloader (1 Second) -->
+<div id="preloader">
+  <div class="logo-container">
+    <img src="manishyt.png" alt="Channel Logo" class="preloader-logo">
+    <div class="spinner"></div>
+  </div>
+  <div class="loader-text">THE CRAFTER MANISH</div>
+</div>
+
+<header>
+  <nav class="container">
+    <a href="#home" class="logo">THE CRAFTER <span>MANISH</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#crafting">Crafting</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#social">Social</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="tag">WELCOME TO MY CREATIVE WORLD</div>
+      <h1>HEY, I'M <span>THE CRAFTER<br>MANISH</span></h1>
+      <p>
+        Video Editor | Content Creator | Crafter
+        <br>
+        Welcome to my official website. I create handmade craft videos,
+        creative DIY home decor and unique art projects.
+      </p>
+      <div class="buttons">
+        <a href="#videos" class="btn btn-primary">EXPLORE MY VIDEOS</a>
+        <a href="#about" class="btn btn-outline">ABOUT ME</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-decoration">
+    <span>DIY</span>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-heading">
+      <small>WHO AM I?</small>
+      <h2>ABOUT <span>ME</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-box">
+        <img src="manishyt.png" alt="Channel Logo" class="about-logo" id="aboutLogo">
+        <h3>THE CRAFTER MANISH</h3>
+
+        <!-- Baby Pink Glow Music Player UI -->
+        <div class="music-player">
+          <div class="timeline-row">
+            <span id="currentTime">0:00</span>
+            <div class="progress-track" id="progressTrack">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span>2:00</span>
+          </div>
+
+          <div class="player-controls">
+            <button class="ctrl-btn" id="prevBtn" aria-label="Previous">
+              <div class="icon-skip-prev">
+                <div class="skip-bar"></div>
+                <div class="skip-triangle"></div>
+              </div>
+            </button>
+
+            <div class="play-btn-container" id="playPauseBtn" role="button" aria-label="Pause/Play">
+              <div class="icon-pause" id="playPauseIcon">
+                <div class="pause-bar"></div>
+                <div class="pause-bar"></div>
+              </div>
+            </div>
+
+            <button class="ctrl-btn" id="nextBtn" aria-label="Next">
+              <div class="icon-skip-next">
+                <div class="skip-triangle"></div>
+                <div class="skip-bar"></div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <h3>Welcome to my world!</h3>
+        <p>
+          Hey! I am The Crafter Manish, a video editor, content creator
+          and crafting enthusiast. I love making creative handmade items
+          and sharing easy DIY tutorials.
+        </p>
+        <p>
+          My content mainly focuses on home decor crafts, paper art,
+          and creative DIY projects. I create both Shorts and long-form
+          videos for my audience.
+        </p>
+        <p>
+          This website is my personal space where you can explore
+          my craft projects, creative ideas and social media platforms.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-heading">
+      <small>WHAT I DO</small>
+      <h2>MY <span>SKILLS</span></h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🎬</div>
+        <h3>Video Editing</h3>
+        <p>Creative video editing</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">✂️</div>
+        <h3>Craft</h3>
+        <p>Handmade DIY & decor</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">📱</div>
+        <h3>Content Creation</h3>
+        <p>Shorts and long videos</p>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <h3>Thumbnail Design</h3>
+        <p>Creative craft thumbnails</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="crafting" id="crafting">
+  <div class="container">
+    <div class="section-heading">
+      <small>MY PASSION</small>
+      <h2>CRAFTING <span>ZONE</span></h2>
+    </div>
+
+    <div class="craft-grid">
+      <div class="craft-card">
+        <div class="craft-symbol">🏡</div>
+        <h3>HOME DECOR CRAFTS</h3>
+        <p>
+          Beautiful handmade decorative pieces and creative DIY items
+          designed to make your home look special.
+        </p>
+      </div>
+
+      <div class="craft-card">
+        <div class="craft-symbol">✨</div>
+        <h3>EASY DIY PROJECTS</h3>
+        <p>
+          Simple, fun and budget-friendly small craft ideas using
+          everyday materials at home.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="container">
+    <div class="section-heading">
+      <small>WATCH MY CONTENT</small>
+      <h2>MY <span>VIDEOS</span></h2>
+    </div>
+
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-thumb">▶</div>
+        <div class="video-info">
+          <h3>DIY Home Decor Videos</h3>
+          <p>Handmade decor and creative art</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-thumb">▶</div>
+        <div class="video-info">
+          <h3>Crafting Shorts</h3>
+          <p>Quick and easy craft ideas</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-thumb">▶</div>
+        <div class="video-info">
+          <h3>Creative Paper & Art</h3>
+          <p>Discover more DIY craft tutorials</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:35px;">
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="btn btn-primary">
+        VISIT YOUTUBE
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="social">
+  <div class="container">
+    <div class="section-heading">
+      <small>LET'S CONNECT</small>
+      <h2>SOCIAL <span>MEDIA</span></h2>
+    </div>
+
+    <div class="social-grid">
+      <div class="social-card">
+        <div class="social-icon">▶️</div>
+        <h3>YouTube</h3>
+        <p>Watch my latest craft videos</p>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener">VISIT CHANNEL</a>
+      </div>
+
+      <div class="social-card">
+        <div class="social-icon">📸</div>
+        <h3>Instagram</h3>
+        <p>Follow my creator journey</p>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">FOLLOW ME</a>
+      </div>
+
+      <div class="social-card">
+        <div class="social-icon">✂️</div>
+        <h3>Crafting</h3>
+        <p>Craft content and updates</p>
+        <a href="#crafting">EXPLORE</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <small>GET IN TOUCH</small>
+      <h2>CONTACT <span>ME</span></h2>
+    </div>
+
+    <div class="contact-box">
+      <h3>LET'S WORK TOGETHER</h3>
+      <p>
+        For collaborations, craft projects or other
+        enquiries, feel free to connect with me.
+      </p>
+      <a href="mailto:yourmail@example.com" class="btn btn-primary">
+        CONTACT ME
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 <span>THE CRAFTER MANISH</span>. All Rights Reserved.</p>
+  <p style="margin-top:7px;">Designed with passion for crafting.</p>
+</footer>
+
+<script>
+// Preloader hides after 1 second
+setTimeout(() => {
+  const preloader = document.getElementById("preloader");
+  if (preloader) preloader.classList.add("hide");
+}, 1000);
+
+// Mobile Menu
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+  });
+});
+
+// Simulated 2-Minute Music Player Logic
+const totalSeconds = 120;
+let currentSeconds = 0;
+let isPlaying = true;
+
+const currentTimeEl = document.getElementById("currentTime");
+const progressFill = document.getElementById("progressFill");
+const playPauseBtn = document.getElementById("playPauseBtn");
+const playPauseIcon = document.getElementById("playPauseIcon");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const aboutLogo = document.getElementById("aboutLogo");
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+function updatePlayerUI() {
+  currentTimeEl.textContent = formatTime(currentSeconds);
+  const percent = (currentSeconds / totalSeconds) * 100;
+  progressFill.style.width = `${percent}%`;
+}
+
+setInterval(() => {
+  if (isPlaying) {
+    currentSeconds++;
+    if (currentSeconds > totalSeconds) {
+      currentSeconds = 0;
+    }
+    updatePlayerUI();
+  }
+}, 1000);
+
+playPauseBtn.addEventListener("click", () => {
+  isPlaying = !isPlaying;
+
+  if (isPlaying) {
+    playPauseIcon.className = "icon-pause";
+    playPauseIcon.innerHTML = '<div class="pause-bar"></div><div class="pause-bar"></div>';
+  } else {
+    playPauseIcon.className = "icon-play";
+    playPauseIcon.innerHTML = '';
+  }
+
+  aboutLogo.classList.toggle("paused", !isPlaying);
+});
+
+prevBtn.addEventListener("click", () => {
+  currentSeconds = 0;
+  updatePlayerUI();
+});
+
+nextBtn.addEventListener("click", () => {
+  currentSeconds = 0;
+  updatePlayerUI();
+});
+</script>
+
+</body>
+</html>

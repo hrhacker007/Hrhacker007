@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>my website| Official Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --main:#18DC2F;
+  --bg: #080b08;
+  --card: #111711;
+  --text: #f5f5f5;
+  --muted: #a3aaa0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Stylish Circular Preloader */
+#preloader {
+  position: fixed;
+  inset: 0;
+  background: #080b08;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  z-index: 9999;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+#preloader.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.logo-container {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preloader-logo {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 50%;
+  position: relative;
+  z-index: 2;
+  border: 3px solid var(--main);
+  box-shadow: 0 0 15px rgba(183, 255, 53, 0.4);
+}
+
+.spinner {
+  position: absolute;
+  inset: 0;
+  border: 4px solid transparent;
+  border-top-color: var(--main);
+  border-bottom-color: var(--main);
+  border-radius: 50%;
+  animation: spin 1.5s linear infinite;
+  box-shadow: 0 0 20px var(--main);
+}
+
+.loader-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+  letter-spacing: 4px;
+  color: var(--main);
+  text-shadow: 0 0 10px rgba(183, 255, 53, 0.5);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  background: rgba(8,11,8,.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(183,255,53,.18);
+}
+
+nav {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--main);
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: white;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: #ddd;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--main);
+}
+
+.nav-login-btn {
+  background: var(--main);
+  color: #080b08 !important;
+  padding: 7px 16px !important;
+  border-radius: 6px;
+  font-weight: 700;
+  box-shadow: 0 0 12px rgba(24, 220, 47, 0.3);
+}
+
+.nav-login-btn:hover {
+  box-shadow: 0 0 18px rgba(24, 220, 47, 0.6);
+  transform: translateY(-2px);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  color: var(--main);
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: auto;
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 130px 0 60px;
+  background:
+    radial-gradient(ellipse at 80% 45%, rgba(183,255,53,.13), transparent 45%),
+    linear-gradient(135deg,#080b08,#101810);
+}
+
+.hero-content {
+  max-width: 750px;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--main);
+  border: 1px solid rgba(183,255,53,.4);
+  background: rgba(183,255,53,.07);
+  padding: 9px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(38px,7vw,75px);
+  line-height: 1.15;
+  font-weight: 900;
+  margin-bottom: 18px;
+}
+
+.hero h1 span {
+  color: var(--main);
+  text-shadow: 0 0 25px rgba(183,255,53,.25);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 25px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.btn {
+  padding: 13px 25px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+  display: inline-block;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--main);
+  color: #101510;
+  box-shadow: 0 0 22px rgba(183,255,53,.18);
+}
+
+.btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px rgba(183,255,53,.4);
+}
+
+.btn-outline {
+  border: 1px solid var(--main);
+  color: var(--main);
+}
+
+.btn-outline:hover {
+  background: var(--main);
+  color: #101510;
+}
+
+section {
+  padding: 55px 0;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.section-heading small {
+  color: var(--main);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.section-heading h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(25px,4vw,38px);
+  margin-top: 10px;
+}
+
+.section-heading h2 span {
+  color: var(--main);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.about-box {
+  min-height: 320px;
+  background: linear-gradient(145deg,#182018,#0c100c);
+  border: 1px solid rgba(183,255,53,.25);
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 25px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-logo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--main);
+  box-shadow: 0 0 18px rgba(183, 255, 53, 0.45);
+  animation: spin 10s linear infinite;
+}
+
+.about-logo.paused {
+  animation-play-state: paused;
+}
+
+.about-box h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 18px;
+  color: var(--main);
+  text-align: center;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  text-shadow: 0 0 10px rgba(183, 255, 53, 0.4);
+}
+
+/* Neon Green Music Player UI */
+.music-player {
+  width: 100%;
+  max-width: 270px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.timeline-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: monospace;
+  font-size: 12px;
+  color: var(--main);
+  text-shadow: 0 0 6px rgba(183, 255, 53, 0.6);
+}
+
+.progress-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(183, 255, 53, 0.15);
+  border-radius: 10px;
+  position: relative;
+  cursor: pointer;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--main);
+  border-radius: 10px;
+  box-shadow: 0 0 10px var(--main), 0 0 18px var(--main);
+  position: relative;
+  transition: width 0.3s linear;
+}
+
+.progress-fill::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  background: #ffffff;
+  border: 2px solid var(--main);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--main);
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+}
+
+.ctrl-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, filter 0.2s;
+  filter: drop-shadow(0 0 6px rgba(183, 255, 53, 0.7));
+}
+
+.ctrl-btn:hover {
+  transform: scale(1.18);
+  filter: drop-shadow(0 0 12px var(--main));
+}
+
+/* Custom Play/Pause Button with Solid Black Icon */
+.play-btn-container {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--main);
+  box-shadow: 0 0 14px var(--main), 0 0 26px rgba(183, 255, 53, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.play-btn-container:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px var(--main), 0 0 34px rgba(183, 255, 53, 0.7);
+}
+
+/* Black Play Icon (Triangle) */
+.icon-play {
+  width: 0;
+  height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 15px solid #080b08;
+  margin-left: 3px;
+}
+
+/* Black Pause Icon (Two Vertical Bars) */
+.icon-pause {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.pause-bar {
+  width: 4.5px;
+  height: 17px;
+  background: #080b08;
+  border-radius: 2px;
+}
+
+/* Custom Neon Skip Icons */
+.icon-skip-prev, .icon-skip-next {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.skip-triangle {
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+}
+
+.skip-bar {
+  width: 3px;
+  height: 14px;
+  background: var(--main);
+  border-radius: 2px;
+}
+
+.icon-skip-prev .skip-triangle {
+  border-right: 11px solid var(--main);
+}
+
+.icon-skip-next .skip-triangle {
+  border-left: 11px solid var(--main);
+}
+
+.about-text h3 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.about-text p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 18px;
+}
+
+.skill-card {
+  padding: 24px 15px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid #202a20;
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.skill-card:hover {
+  border-color: var(--main);
+  transform: translateY(-7px);
+  box-shadow: 0 10px 30px rgba(183,255,53,.08);
+}
+
+.skill-icon {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.skill-card h3 {
+  font-size: 14px;
+  color: var(--main);
+}
+
+.skill-card p {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.gaming {
+  background: #0c110c;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+}
+
+.game-card {
+  min-height: 190px;
+  border-radius: 14px;
+  padding: 25px;
+  background: linear-gradient(120deg,#192219,#0d120d);
+  border: 1px solid rgba(183,255,53,.2);
+  position: relative;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.game-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--main);
+}
+
+.game-card h3 {
+  font-family: 'Orbitron',sans-serif;
+  font-size: 22px;
+  color: var(--main);
+  margin-bottom: 10px;
+}
+
+.game-card p {
+  color: var(--muted);
+  font-size: 13px;
+  max-width: 400px;
+  line-height: 1.7;
+}
+
+.game-card .game-symbol {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.game-card .game-logo {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  display: block;
+  border: 1px solid rgba(183,255,53,.35);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.video-card {
+  background: var(--card);
+  border: 1px solid #202a20;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.video-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--main);
+}
+
+.video-thumb {
+  aspect-ratio: 16/9;
+  background: linear-gradient(135deg,#1b2818,#080b08);
+  display: grid;
+  place-items: center;
+  color: var(--main);
+  font-size: 40px;
+}
+
+.video-info {
+  padding: 16px;
+}
+
+.video-info h3 {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.video-info p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.social-card {
+  text-align: center;
+  padding: 25px 15px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid #202a20;
+  transition: .3s;
+}
+
+.social-card:hover {
+  border-color: var(--main);
+  transform: translateY(-6px);
+}
+
+.social-card .social-icon {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.social-card h3 {
+  color: var(--main);
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.social-card p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+
+.social-card a {
+  display: inline-block;
+  color: var(--main);
+  border: 1px solid rgba(183,255,53,.4);
+  border-radius: 5px;
+  padding: 8px 15px;
+  font-size: 11px;
+}
+
+.contact-box {
+  max-width: 700px;
+  margin: auto;
+  padding: 32px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid rgba(183,255,53,.25);
+  border-radius: 15px;
+}
+
+.contact-box h3 {
+  font-family: 'Orbitron',sans-serif;
+  color: var(--main);
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.bottom-login-wrap {
+  text-align: center;
+  margin-top: 25px;
+  margin-bottom: 5px;
+}
+
+footer {
+  padding: 22px 0;
+  border-top: 1px solid rgba(183,255,53,.15);
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer span {
+  color: var(--main);
+}
+
+/* Login / Signup Modal Popup */
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  padding: 15px;
+}
+
+.auth-modal.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.auth-box {
+  background: var(--card);
+  border: 2px solid var(--main);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 380px;
+  padding: 30px 24px;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(24, 220, 47, 0.25);
+}
+
+.close-auth {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 26px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.close-auth:hover {
+  color: var(--main);
+  transform: scale(1.1);
+}
+
+.auth-box h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--main);
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.auth-box p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+/* Input Wrapper for Clear (X) & Green Outline Eye Toggle */
+.input-wrapper {
+  position: relative;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 12px 72px 12px 12px;
+  background: #080b08;
+  border: 1px solid #2b3b2b;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.auth-input:focus {
+  border-color: var(--main);
+}
+
+.input-actions {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.field-icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  transition: 0.2s;
+}
+
+.field-icon-btn:hover {
+  background: rgba(24, 220, 47, 0.15);
+}
+
+.field-icon-btn svg {
+  width: 19px;
+  height: 19px;
+  stroke: var(--main);
+  fill: none;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-hidden {
+  display: none !important;
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--main);
+  color: #080b08;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: 0.2s;
+}
+
+.auth-btn:hover {
+  box-shadow: 0 0 15px rgba(24, 220, 47, 0.5);
+}
+
+.google-btn {
+  width: 100%;
+  padding: 11px;
+  background: #ffffff;
+  color: #111111;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.auth-switch {
+  font-size: 12px;
+  color: var(--main);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+#authMsg {
+  font-size: 12px;
+  color: #ff5555;
+  margin-top: 10px;
+}
+
+/* Full Center Celebration Alert Screen */
+#celebration-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 4, 0.88);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10005;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+#celebration-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.celebration-card {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(145deg, #111b11, #080d08);
+  border: 2.5px solid var(--main);
+  border-radius: 22px;
+  padding: 36px 26px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(24, 220, 47, 0.45), inset 0 0 25px rgba(24, 220, 47, 0.12);
+  transform: scale(0.8);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#celebration-overlay.show .celebration-card {
+  transform: scale(1);
+}
+
+.celebration-emojis {
+  font-size: 52px;
+  margin-bottom: 14px;
+  animation: bounceCelebration 1s ease infinite alternate;
+  filter: drop-shadow(0 0 12px rgba(24, 220, 47, 0.5));
+}
+
+@keyframes bounceCelebration {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-8px) scale(1.08); }
+}
+
+.celebration-badge {
+  display: inline-block;
+  background: rgba(24, 220, 47, 0.15);
+  border: 1px solid var(--main);
+  color: var(--main);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+
+.celebration-card h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--main);
+  font-size: 24px;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  text-shadow: 0 0 15px rgba(24, 220, 47, 0.5);
+}
+
+.celebration-card p {
+  color: #e2ebe2;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.celebration-close-btn {
+  width: 100%;
+  padding: 14px;
+  background: var(--main);
+  color: #080b08;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(24, 220, 47, 0.5);
+  transition: transform 0.2s;
+}
+
+.celebration-close-btn:hover {
+  transform: scale(1.03);
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--main);
+  top: -10px;
+  border-radius: 2px;
+  animation: confettiFall 2.6s linear infinite;
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(380px) rotate(360deg); opacity: 0; }
+}
+
+@media(max-width:900px) {
+  .skills-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+@media(max-width:700px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: #0b100b;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding: 10px 5% 18px;
+    display: none;
+    border-bottom: 1px solid rgba(183,255,53,.2);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 13px 0;
+  }
+
+  .nav-login-btn {
+    display: inline-block !important;
+    margin-top: 8px;
+    padding: 10px 22px !important;
+    text-align: center;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 110px 0 45px;
+  }
+
+  .about-grid,
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .video-grid,
+  .social-grid {
+    grid-template-columns: 1fr;
+  }
+
+  section {
+    padding: 45px 0;
+  }
+
+  .contact-box {
+    padding: 24px 16px;
+  }
+  .social-card img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Circular Logo Preloader (1 Second) -->
+<div id="preloader">
+  <div class="logo-container">
+    <img src="myytlogo.png" alt="Channel Logo" class="preloader-logo">
+    <div class="spinner"></div>
+  </div>
+  <div class="loader-text">TECH HACKER 007</div>
+</div>
+
+<!-- Login / Signup Popup Modal -->
+<div class="auth-modal" id="authModal">
+  <div class="auth-box">
+    <button class="close-auth" id="closeAuthBtn" title="Skip">&times;</button>
+    <h3 id="authTitle">Join Tech Hacker 007</h3>
+    <p>Create an account or login for exclusive gaming content</p>
+
+    <!-- Email Input with Clear (X) Button -->
+    <div class="input-wrapper">
+      <input type="email" id="authEmail" class="auth-input" placeholder="Enter your email" required>
+      <div class="input-actions">
+        <button type="button" id="clearEmailBtn" class="field-icon-btn icon-hidden" title="Clear Email">
+          <svg viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Password Input with Clear (X) & Green Outline Eye Toggle -->
+    <div class="input-wrapper">
+      <input type="password" id="authPassword" class="auth-input" placeholder="Enter password (min 6 chars)" required>
+      <div class="input-actions">
+        <button type="button" id="clearPassBtn" class="field-icon-btn icon-hidden" title="Clear Password">
+          <svg viewBox="0 0 24 24">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <button type="button" id="togglePassBtn" class="field-icon-btn" title="Show/Hide Password">
+          <!-- Open Eye (Show Password) -->
+          <svg id="eyeOpenSvg" viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <!-- Slashed Eye (Hide Password) -->
+          <svg id="eyeSlashSvg" class="icon-hidden" viewBox="0 0 24 24">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+            <line x1="1" y1="1" x2="23" y2="23"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <button class="auth-btn" id="emailAuthBtn">Sign Up</button>
+    <button class="google-btn" id="googleAuthBtn">Continue with Google</button>
+    <div class="auth-switch" id="toggleAuthMode">Already have an account? Login</div>
+    <div id="authMsg"></div>
+  </div>
+</div>
+
+<!-- Full Center Celebration Screen Overlay -->
+<div id="celebration-overlay">
+  <div class="celebration-card" id="celebrationCard">
+    <div class="celebration-emojis">🎉🥳🔥</div>
+    <div class="celebration-badge">ACCESS GRANTED</div>
+    <h2 id="celebrationTitle">WELCOME TO TECH HACKER 007!</h2>
+    <p id="celebrationDesc">You are successfully logged in! Enjoy exclusive gaming content &amp; updates. 🎮</p>
+    <button class="celebration-close-btn" id="closeCelebrationBtn">LET'S GO 🚀</button>
+  </div>
+</div>
+
+<header>
+  <nav class="container">
+    <a href="#home" class="logo"><img src="main logo.png" alt="Tech Hacker 007 Logo" style="height: 70px; width: auto; display: block;"></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#gaming">Gaming</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#social">Social</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#" id="navLoginBtn" class="nav-login-btn">Login</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
+      <h1>HEY, I'M <span>TECH<br>HACKER 007</span></h1>
+      <p>
+        Video Editor | Content Creator | Gamer
+        <br>
+        Welcome to my official website. I create gaming videos,
+        entertaining content and creative digital experiences.
+      </p>
+      <div class="buttons">
+        <a href="#videos" class="btn btn-primary">EXPLORE MY VIDEOS</a>
+        <a href="#about" class="btn btn-outline">ABOUT ME</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-heading">
+      <small>WHO AM I?</small>
+      <h2>ABOUT <span>ME</span></h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-box">
+        <img src="myytlogo.png" alt="Channel Logo" class="about-logo" id="aboutLogo">
+        <h3>TECH HACKER 007</h3>
+
+        <!-- Neon Green Music Player UI with Custom Black Icons -->
+        <div class="music-player">
+          <div class="timeline-row">
+            <span id="currentTime">0:00</span>
+            <div class="progress-track" id="progressTrack">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span>2:00</span>
+          </div>
+
+          <div class="player-controls">
+            <button class="ctrl-btn" id="prevBtn" aria-label="Previous">
+              <div class="icon-skip-prev">
+                <div class="skip-bar"></div>
+                <div class="skip-triangle"></div>
+              </div>
+            </button>
+
+            <div class="play-btn-container" id="playPauseBtn" role="button" aria-label="Pause/Play">
+              <div class="icon-pause" id="playPauseIcon">
+                <div class="pause-bar"></div>
+                <div class="pause-bar"></div>
+              </div>
+            </div>
+
+            <button class="ctrl-btn" id="nextBtn" aria-label="Next">
+              <div class="icon-skip-next">
+                <div class="skip-triangle"></div>
+                <div class="skip-bar"></div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <h3>Welcome to my world!</h3>
+        <p>
+          Hey! I am Tech Hacker 007, a video editor, content creator
+          and gaming enthusiast. I love creating entertaining videos
+          and sharing my gaming experiences.
+        </p>
+        <p>
+          My content mainly focuses on Free Fire and other mobile games.
+          I create both Shorts and long-form videos for my audience.
+        </p>
+        <p>
+          This website is my personal space where you can explore
+          my work, gaming interests and social media platforms.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-heading">
+      <small>WHAT I DO</small>
+      <h2>MY <span>SKILLS</span></h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skill-card">
+        <img src="cc.png" alt="video editing" style="width: 100px; height: 90px; object-fit: contain;
+        filter: drop-shadow(0 1px 0 #F5F5DC) drop-shadow(0 -1px 0 #F5F5DC) drop-shadow(1px 0 0 #F5F5DC) drop-shadow(-1px 0 0 #F5F5DC);">
+        <h3>Video Editing</h3>
+        <p>Creative video editing</p>
+      </div>
+
+      <div class="skill-card">
+        <img src="gaming.png" alt="Gaming content" style="width: 100px; height: 90px; object-fit: contain;
+        filter: drop-shadow(0 1px 0 #F5F5DC) drop-shadow(0 -1px 0 #F5F5DC) drop-shadow(1px 0 0 #F5F5DC) drop-shadow(-1px 0 0 #F5F5DC);">
+        <h3>Gaming</h3>
+        <p>Gaming content Daily</p>
+      </div>
+
+      <div class="skill-card">
+        <img src="video.png" alt="Content Creation" style="width: 100px; height: 90px; object-fit: contain;
+        filter: drop-shadow(0 1px 0 #F5F5DC) drop-shadow(0 -1px 0 #F5F5DC) drop-shadow(1px 0 0 #F5F5DC) drop-shadow(-1px 0 0 #F5F5DC);">
+        <h3>Content Creation</h3>
+        <p>Shorts and long videos</p>
+      </div>
+
+      <div class="skill-card">
+        <img src="thumbnail.png" alt="thumbnail designer" style="width: 100px; height: 90px; object-fit: contain;
+        filter: drop-shadow(0 1px 0 #F5F5DC) drop-shadow(0 -1px 0 #F5F5DC) drop-shadow(1px 0 0 #F5F5DC) drop-shadow(-1px 0 0 #F5F5DC);">
+        <h3>Thumbnail Design</h3>
+        <p>Creative gaming thumbnails</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gaming" id="gaming">
+  <div class="container">
+    <div class="section-heading">
+      <small>MY PASSION</small>
+      <h2>GAMING <span>ZONE</span></h2>
+    </div>
+
+    <div class="game-grid">
+      <div class="game-card">
+        <img src="fflogo.png" alt="Free Fire India Logo" class="game-logo">
+        <h3>FREE FIRE INDIA</h3>
+        <p>
+          Gameplay, challenges, interesting moments and
+          entertaining Free Fire India videos.
+        </p>
+      </div>
+
+      <div class="game-card">
+        <div class="game-symbol">🎯</div>
+        <h3>OTHER MOBILE GAMES</h3>
+        <p>
+          Exploring different mobile games and sharing
+          exciting gameplay experiences.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="container">
+    <div class="section-heading">
+      <small>WATCH MY CONTENT</small>
+      <h2>MY <span>VIDEOS</span></h2>
+    </div>
+
+    <div class="video-grid">
+      <div class="video-card">
+        <div class="video-container" data-url="https://youtu.be/bjYYTmUERec?si=RnkbWmU_AndImZnR" style="position: relative; width: 100%; border-radius: 14px; overflow: hidden; cursor: pointer;">
+          <video src="Salasar.mp4" poster="svthumbnail.png" muted playsinline style="width: 100%; display: block;"></video>
+          <div class="play-btn" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; width: 60px; height: 60px; background: rgba(0, 0, 0, 0.6); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" fill="#00ff37" style="width: 30px; height: 30px;">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="video-info">
+          <h3>Salasar Vlog Video</h3>
+          <p>My first vlog video trevel</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-container" data-url="https://youtu.be/bo0BIEQTX8g?si=LxeTm1DiUvAKCtMy" style="position: relative; width: 100%; border-radius: 14px; overflow: hidden; cursor: pointer;">
+          <video src="gmcvideo.mp4" poster="gmcthumbnail.png" muted playsinline style="width: 100%; display: block;"></video>
+          <div class="play-btn" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; width: 60px; height: 60px; background: rgba(0, 0, 0, 0.6); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" fill="#00ff37" style="width: 30px; height: 30px;">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="video-info">
+          <h3>Gangster Mirage City</h3>
+          <p>This game like GTA VI</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-container" data-url="https://youtu.be/5toL7NKNVv4?si=YluF0s5ujOjiEi-G" style="position: relative; width: 100%; border-radius: 14px; overflow: hidden; cursor: pointer;">
+          <video src="This Game Feels Like COD 🔥.mp4" poster="wwthumbnail.png" muted playsinline style="width: 100%; display: block;"></video>
+          <div class="play-btn" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; width: 60px; height: 60px; background: rgba(0, 0, 0, 0.6); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" fill="#00ff37" style="width: 30px; height: 30px;">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="video-info">
+          <h3>World War Heroes Game</h3>
+          <p>This game like you are a commando</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-container" data-url="https://youtu.be/r9mZwv8khig?si=w-GYq_1sgK7YV8cY" style="position: relative; width: 100%; border-radius: 14px; overflow: hidden; cursor: pointer;">
+          <video src="Battle Gang Funny Gameplay 😂.mp4" poster="bgthumbnail.png" muted playsinline style="width: 100%; display: block;"></video>
+          <div class="play-btn" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; width: 60px; height: 60px; background: rgba(0, 0, 0, 0.6); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" fill="#00ff37" style="width: 30px; height: 30px;">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="video-info">
+          <h3>Battle Gang Gameplay</h3>
+          <p>Funny and dramatic game</p>
+        </div>
+      </div>
+
+      <div class="video-card">
+        <div class="video-container" data-url="https://youtube.com/shorts/y8L3IcPBMfU?si=gqVe_PerC5Yh3St8" style="position: relative; width: 100%; border-radius: 14px; overflow: hidden; cursor: pointer;">
+          <video src="1stvideo.mp4" poster="1stvideo.png" muted playsinline style="width: 100%; display: block; aspect-ratio: 16 / 9; object-fit: cover;"></video>
+
+          <div class="play-btn" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; width: 60px; height: 60px; background: rgba(0, 0, 0, 0.6); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <svg viewBox="0 0 24 24" fill="#00ff37" style="width: 30px; height: 30px;">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </div>
+        </div>
+
+        <div class="video-info">
+          <h3>My First Video</h3>
+          <p>Step one for success</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:28px;">
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener" class="btn btn-primary">
+        VISIT YOUTUBE
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="social">
+  <div class="container">
+    <div class="section-heading">
+      <small>LET'S CONNECT</small>
+      <h2>SOCIAL <span>MEDIA</span></h2>
+    </div>
+
+    <div class="social-grid">
+      <div class="social-card">
+        <img src="ytlogo.png" alt="YouTube" class="social-icon" style="width: 50px; height: 50px; margin: 0 auto 12px;">
+        <h3>YouTube</h3>
+        <p>Watch my latest videos</p>
+        <a href="https://youtube.com/@hr_hacker007?si=WToZOFWCnfcKp3bL" target="_blank" rel="noopener">VISIT CHANNEL</a>
+      </div>
+
+      <div class="social-card">
+        <img src="iglogo.png" alt="Instagram" class="social-icon" style="width: 50px; height: 50px; margin: 0 auto 12px;">
+        <h3>Instagram</h3>
+        <p>Follow my creator journey</p>
+        <a href="https://www.instagram.com/tech_hacker7x?bqrl=MW9tdDVlaWt2NXIwMw==" target="_blank" rel="noopener">FOLLOW ME</a>
+      </div>
+
+      <div class="social-card">
+        <img src="telegram logo.png" alt="Telegram" class="social-icon" style="width: 50px; height: 50px; margin: 0 auto 12px;">
+        <h3>Telegram</h3>
+        <p>Join my creator journey</p>
+        <a href="https://t.me/techhacker07" target="_blank" rel="noopener">JOIN CHANNEL</a>
+      </div>
+
+      <div class="social-card">
+        <img src="gamelogo.png" alt="Game" class="social-icon" style="width: 50px; height: 50px; margin: 0 auto 12px;">
+        <h3>Gaming</h3>
+        <p>Gaming content and updates</p>
+        <a href="explore.html">EXPLORE</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <small>GET IN TOUCH</small>
+      <h2>CONTACT <span>ME</span></h2>
+    </div>
+
+    <div class="contact-box">
+      <h3>LET'S WORK TOGETHER</h3>
+      <p>
+        For collaborations, video editing projects or other
+        enquiries, feel free to connect with me.
+      </p>
+      <section id="contact-feedback" style="max-width: 600px; margin: 25px auto; background: #080b08; padding: 25px; border-radius: 15px; border: 2px solid #00ff37; box-shadow: 0 0 20px rgba(0, 255, 55, 0.2); font-family: 'Press Start 2P', sans-serif;">
+        
+        <style>
+          @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+          .form-question {
+            display: block;
+            color: #ffffff;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 14px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+          }
+        </style>
+
+        <h3 style="color: #00ff37; text-align: center; font-size: 24px; text-transform: uppercase; margin-bottom: 22px; text-shadow: 0 0 10px #00ff37;">Get In Touch &amp; Feedback</h3>
+
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="e28acafd-372a-4a46-834b-3a378a1edccb">
+          <input type="hidden" name="subject" value="New Message & Feedback - Tech Hacker 007">
+
+          <div style="margin-bottom: 18px;">
+            <label class="form-question">Your Name</label>
+            <input type="text" name="name" placeholder="Enter your name" required style="width: 100%; padding: 12px; background: #111111; border: 1px solid #336633; border-radius: 8px; color: #fff; font-size: 15px; box-sizing: border-box; outline: none;">
+          </div>
+
+          <div style="margin-bottom: 18px;">
+            <label class="form-question">Your Email</label>
+            <input type="email" name="email" placeholder="Enter your email" required style="width: 100%; padding: 12px; background: #111111; border: 1px solid #336633; border-radius: 8px; color: #fff; font-size: 15px; box-sizing: border-box; outline: none;">
+          </div>
+
+          <div style="margin-bottom: 18px;">
+            <label class="form-question">Website Vibe?</label>
+            <select name="website_vibe" required style="width: 100%; padding: 12px; background: #111111; border: 1px solid #336633; border-radius: 8px; color: #fff; font-size: 15px; box-sizing: border-box; outline: none;">
+              <option value="" disabled selected>Rate the look...</option>
+              <option value="OP / Next Level">OP / Next Level 🔥</option>
+              <option value="Awesome">Awesome 👍</option>
+              <option value="Good">Good 🙂</option>
+              <option value="Needs Upgrade">Needs Upgrade 🛠️</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 18px;">
+            <label class="form-question">Best Part?</label>
+            <select name="best_part" required style="width: 100%; padding: 12px; background: #111111; border: 1px solid #336633; border-radius: 8px; color: #fff; font-size: 15px; box-sizing: border-box; outline: none;">
+              <option value="" disabled selected>What did you like most?</option>
+              <option value="Gaming Videos">Gaming Videos 🎮</option>
+              <option value="Video Editing">Video Editing 🎬</option>
+              <option value="Thumbnails">Thumbnails 🎨</option>
+              <option value="Website Design">Website Design 💻</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 18px;">
+            <label class="form-question">Next Video Idea?</label>
+            <input type="text" name="next_video_idea" placeholder="Any game or topic... (Optional)" style="width: 100%; padding: 12px; background: #111111; border: 1px solid #336633; border-radius: 8px; color: #fff; font-size: 15px; box-sizing: border-box; outline: none;">
+          </div>
+
+          <div style="margin-bottom: 22px;">
+            <label class="form-question">Your Message</label>
+            <textarea name="message" placeholder="Write your message or suggestion here..." rows="4" required style="width: 100%; padding: 12px; background: #111111; border: 1px solid #336633; border-radius: 8px; color: #fff; font-size: 15px; box-sizing: border-box; outline: none; resize: vertical;"></textarea>
+          </div>
+
+          <button type="submit" style="width: 100%; padding: 15px; background-color: #00ff37; color: #000; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; text-transform: uppercase; cursor: pointer; box-shadow: 0 0 15px rgba(0, 255, 55, 0.4); transition: transform 0.2s, background-color 0.3s;">Send Message</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Send Message के नीचे और Footer के ऊपर Login बटन -->
+    <div class="bottom-login-wrap">
+      <button class="btn btn-primary" id="footerLoginBtn">LOGIN / SIGN UP</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© 2026 <span>TECH HACKER 007</span>. All Rights Reserved.</p>
+  <p style="margin-top:7px;">Designed with passion for gaming.</p>
+</footer>
+
+<script>
+// Preloader hides after 1 second
+setTimeout(() => {
+  const preloader = document.getElementById("preloader");
+  if (preloader) preloader.classList.add("hide");
+}, 1000);
+
+// Mobile Menu
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+  });
+});
+
+// Simulated 2-Minute Music Player Logic
+const totalSeconds = 120;
+let currentSeconds = 0;
+let isPlaying = true;
+
+const currentTimeEl = document.getElementById("currentTime");
+const progressFill = document.getElementById("progressFill");
+const playPauseBtn = document.getElementById("playPauseBtn");
+const playPauseIcon = document.getElementById("playPauseIcon");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const aboutLogo = document.getElementById("aboutLogo");
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+
+function updatePlayerUI() {
+  currentTimeEl.textContent = formatTime(currentSeconds);
+  const percent = (currentSeconds / totalSeconds) * 100;
+  progressFill.style.width = `${percent}%`;
+}
+
+setInterval(() => {
+  if (isPlaying) {
+    currentSeconds++;
+    if (currentSeconds > totalSeconds) {
+      currentSeconds = 0;
+    }
+    updatePlayerUI();
+  }
+}, 1000);
+
+playPauseBtn.addEventListener("click", () => {
+  isPlaying = !isPlaying;
+
+  if (isPlaying) {
+    playPauseIcon.className = "icon-pause";
+    playPauseIcon.innerHTML = '<div class="pause-bar"></div><div class="pause-bar"></div>';
+  } else {
+    playPauseIcon.className = "icon-play";
+    playPauseIcon.innerHTML = '';
+  }
+
+  aboutLogo.classList.toggle("paused", !isPlaying);
+});
+
+prevBtn.addEventListener("click", () => {
+  currentSeconds = 0;
+  updatePlayerUI();
+});
+
+nextBtn.addEventListener("click", () => {
+  currentSeconds = 0;
+  updatePlayerUI();
+});
+
+// Single Click = Play/Pause | Double Click = YouTube | Next Video = Reset Poster
+document.querySelectorAll(".video-container").forEach(container => {
+  const video = container.querySelector("video");
+  const playBtn = container.querySelector(".play-btn");
+  let clickTimer = null;
+
+  container.addEventListener("click", () => {
+    if (clickTimer === null) {
+      clickTimer = setTimeout(() => {
+        clickTimer = null;
+        if (video.paused) {
+          document.querySelectorAll(".video-container").forEach(otherContainer => {
+            if (otherContainer !== container) {
+              const otherVideo = otherContainer.querySelector("video");
+              const otherPlayBtn = otherContainer.querySelector(".play-btn");
+              if (otherVideo) {
+                otherVideo.pause();
+                if (otherVideo.currentTime > 0) {
+                  otherVideo.load();
+                }
+                if (otherPlayBtn) otherPlayBtn.style.display = "flex";
+              }
+            }
+          });
+
+          video.play();
+          playBtn.style.display = "none";
+        } else {
+          video.pause();
+          playBtn.style.display = "flex";
+        }
+      }, 250);
+    } else {
+      clearTimeout(clickTimer);
+      clickTimer = null;
+      video.pause();
+      playBtn.style.display = "flex";
+      const url = container.getAttribute("data-url");
+      if (url) {
+        window.open(url, "_blank");
+      }
+    }
+  });
+
+  video.addEventListener("ended", () => {
+    video.load();
+    playBtn.style.display = "flex";
+  });
+});
+
+// Header और Footer वाले दोनों Login बटनों से पॉपअप खोलना
+const navLoginBtn = document.getElementById("navLoginBtn");
+const footerLoginBtn = document.getElementById("footerLoginBtn");
+const authModalEl = document.getElementById("authModal");
+
+if (navLoginBtn) {
+  navLoginBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    authModalEl.classList.add("show");
+  });
+}
+
+if (footerLoginBtn) {
+  footerLoginBtn.addEventListener("click", () => {
+    authModalEl.classList.add("show");
+  });
+}
+
+// Clear (X) & Show/Hide Eye Toggle Logic
+const emailInputEl = document.getElementById("authEmail");
+const clearEmailBtn = document.getElementById("clearEmailBtn");
+const passInputEl = document.getElementById("authPassword");
+const clearPassBtn = document.getElementById("clearPassBtn");
+const togglePassBtn = document.getElementById("togglePassBtn");
+const eyeOpenSvg = document.getElementById("eyeOpenSvg");
+const eyeSlashSvg = document.getElementById("eyeSlashSvg");
+
+emailInputEl.addEventListener("input", () => {
+  clearEmailBtn.classList.toggle("icon-hidden", emailInputEl.value.length === 0);
+});
+
+clearEmailBtn.addEventListener("click", () => {
+  emailInputEl.value = "";
+  clearEmailBtn.classList.add("icon-hidden");
+  emailInputEl.focus();
+});
+
+passInputEl.addEventListener("input", () => {
+  clearPassBtn.classList.toggle("icon-hidden", passInputEl.value.length === 0);
+});
+
+clearPassBtn.addEventListener("click", () => {
+  passInputEl.value = "";
+  clearPassBtn.classList.add("icon-hidden");
+  passInputEl.focus();
+});
+
+togglePassBtn.addEventListener("click", () => {
+  if (passInputEl.type === "password") {
+    passInputEl.type = "text";
+    eyeOpenSvg.classList.add("icon-hidden");
+    eyeSlashSvg.classList.remove("icon-hidden");
+  } else {
+    passInputEl.type = "password";
+    eyeSlashSvg.classList.add("icon-hidden");
+    eyeOpenSvg.classList.remove("icon-hidden");
+  }
+});
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { 
+    getAuth, 
+    createUserWithEmailAndPassword, 
+    signInWithEmailAndPassword, 
+    GoogleAuthProvider, 
+    signInWithPopup, 
+    onAuthStateChanged 
+  } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBPfxm5t2kS_thT3TMdEk2NMHf4He1Ba2g",
+    authDomain: "tech-hacker007.firebaseapp.com",
+    projectId: "tech-hacker007",
+    storageBucket: "tech-hacker007.firebasestorage.app",
+    messagingSenderId: "666747050157",
+    appId: "1:666747050157:web:c437ac040ad1caee604e24",
+    measurementId: "G-1W8LBGE541"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  const authModal = document.getElementById("authModal");
+  const closeAuthBtn = document.getElementById("closeAuthBtn");
+  const emailAuthBtn = document.getElementById("emailAuthBtn");
+  const googleAuthBtn = document.getElementById("googleAuthBtn");
+  const toggleAuthMode = document.getElementById("toggleAuthMode");
+  const authTitle = document.getElementById("authTitle");
+  const authMsg = document.getElementById("authMsg");
+
+  // Celebration Screen Elements
+  const celebrationOverlay = document.getElementById("celebration-overlay");
+  const celebrationCard = document.getElementById("celebrationCard");
+  const celebrationTitle = document.getElementById("celebrationTitle");
+  const celebrationDesc = document.getElementById("celebrationDesc");
+  const closeCelebrationBtn = document.getElementById("closeCelebrationBtn");
+
+  let isSignUp = true;
+
+  function launchConfetti() {
+    document.querySelectorAll(".confetti-piece").forEach(el => el.remove());
+    const colors = ["#18DC2F", "#ffffff", "#00ff37", "#b7ff35"];
+    for (let i = 0; i < 24; i++) {
+      const piece = document.createElement("div");
+      piece.className = "confetti-piece";
+      piece.style.left = Math.random() * 100 + "%";
+      piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.animationDelay = Math.random() * 1.2 + "s";
+      celebrationCard.appendChild(piece);
+    }
+  }
+
+  function showCelebration(title, desc) {
+    celebrationTitle.textContent = title;
+    celebrationDesc.textContent = desc;
+    launchConfetti();
+    celebrationOverlay.classList.add("show");
+  }
+
+  closeCelebrationBtn.addEventListener("click", () => {
+    celebrationOverlay.classList.remove("show");
+  });
+
+  // वेबसाइट खुलते ही बिना किसी देरी के पॉपअप दिखाना (अगर यूजर लॉगिन नहीं है)
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      authModal.classList.add("show");
+    }
+  });
+
+  // क्रॉस (X) दबाने पर पॉपअप बंद करना
+  closeAuthBtn.addEventListener("click", () => {
+    authModal.classList.remove("show");
+  });
+
+  // Sign Up और Login के बीच स्विच करना
+  toggleAuthMode.addEventListener("click", () => {
+    isSignUp = !isSignUp;
+    authTitle.textContent = isSignUp ? "Join Tech Hacker 007" : "Welcome Back";
+    emailAuthBtn.textContent = isSignUp ? "Sign Up" : "Login";
+    toggleAuthMode.textContent = isSignUp ? "Already have an account? Login" : "New here? Create Account";
+    authMsg.textContent = "";
+  });
+
+  // Email से Sign Up या Login
+  emailAuthBtn.addEventListener("click", async () => {
+    const email = document.getElementById("authEmail").value;
+    const pass = document.getElementById("authPassword").value;
+    authMsg.textContent = "Processing...";
+
+    try {
+      if (isSignUp) {
+        await createUserWithEmailAndPassword(auth, email, pass);
+        authModal.classList.remove("show");
+        showCelebration("ACCOUNT CREATED!", "Welcome to Tech Hacker 007! Your gaming journey begins now. 🎮🔥");
+      } else {
+        await signInWithEmailAndPassword(auth, email, pass);
+        authModal.classList.remove("show");
+        showCelebration("WELCOME BACK!", "Successfully logged into Tech Hacker 007! Ready to explore? 🚀");
+      }
+    } catch (err) {
+      authMsg.textContent = err.message;
+    }
+  });
+
+  // Google से 1-क्लिक Login
+  googleAuthBtn.addEventListener("click", async () => {
+    try {
+      await signInWithPopup(auth, provider);
+      authModal.classList.remove("show");
+      showCelebration("LOGGED IN WITH GOOGLE!", "Welcome to Tech Hacker 007! Enjoy exclusive content & updates. 🎉");
+    } catch (err) {
+      authMsg.textContent = err.message;
+    }
+  });
+</script>
+
+</body>
+</html>
